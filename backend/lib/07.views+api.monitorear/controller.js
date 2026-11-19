@@ -15,6 +15,7 @@ module.exports = {
       res.render('database/monitorear/_', {
         roles: req.user ? req.user.roles : [],
         __hostAccount: domain.getHostAccount(req),
+        __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
       });
     } catch (error) {
       logger.error(error);

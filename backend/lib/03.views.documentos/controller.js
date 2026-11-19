@@ -35,6 +35,7 @@ module.exports = {
         object: respuesta,
         hasForm,
         __hostAccount: domain.getHostAccount(req),
+        __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
       });
     } catch (error) {
       logger.error(error);
@@ -75,6 +76,7 @@ module.exports = {
         registro: {},
         hasForm,
         __hostAccount: domain.getHostAccount(req),
+        __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
       });
     } catch (error) {
       logger.error(error);

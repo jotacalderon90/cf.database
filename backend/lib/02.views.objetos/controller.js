@@ -13,6 +13,7 @@ module.exports = {
       res.render('database/01.objetos/collection/_', {
         roles: req.user ? req.user.roles : [],
         __hostAccount: domain.getHostAccount(req),
+        __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
       });
     } catch (error) {
       logger.error(error);
@@ -30,6 +31,7 @@ module.exports = {
         roles: req.user ? req.user.roles : [],
         id: '',
         __hostAccount: domain.getHostAccount(req),
+        __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
       });
     } catch (error) {
       logger.error(error);
@@ -47,6 +49,7 @@ module.exports = {
         roles: req.user ? req.user.roles : [],
         id: req.params.name,
         __hostAccount: domain.getHostAccount(req),
+        __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
       });
     } catch (error) {
       logger.error(error);

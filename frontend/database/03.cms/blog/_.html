@@ -3,15 +3,15 @@
 <!--define:title-->Formulario<!--/define:title-->
 
 <!--define:head-->
-	<link href="{{data:process.env.HOST_ARCHIVOSPUBLICOS}}/assets/lib/node_modules/jquery-ui-dist/jquery-ui.min.css" rel="stylesheet" />
-	<link href="{{data:process.env.HOST_ARCHIVOSPUBLICOS}}/assets/lib/node_modules/summernote/dist/summernote.min.css" rel="stylesheet" />
+	<link href="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/jquery-ui-dist/jquery-ui.min.css" rel="stylesheet" />
+	<link href="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/summernote/dist/summernote.min.css" rel="stylesheet" />
 <!--/define:head-->
 
 <!--define:script-->
-	<script	src="{{data:process.env.HOST_ARCHIVOSPUBLICOS}}/assets/lib/node_modules/jquery/dist/jquery.min.js"></script>
-	<script	src="{{data:process.env.HOST_ARCHIVOSPUBLICOS}}/assets/lib/node_modules/jquery-ui-dist/jquery-ui.min.js"></script>
-	<script src="{{data:process.env.HOST_ARCHIVOSPUBLICOS}}/assets/lib/trascender/jquery-compatibility.js"></script>
-	<script src="{{data:process.env.HOST_ARCHIVOSPUBLICOS}}/assets/lib/node_modules/summernote/dist/summernote.min.js"></script>
+	<script	src="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/jquery/dist/jquery.min.js"></script>
+	<script	src="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/jquery-ui-dist/jquery-ui.min.js"></script>
+	<script src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/jquery-compatibility.js"></script>
+	<script src="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/summernote/dist/summernote.min.js"></script>
 	<script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = {{data:JSON.stringify(doc.roles)}};
