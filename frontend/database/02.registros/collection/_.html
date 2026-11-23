@@ -2,8 +2,14 @@
 
 <!--define:title-->Database<!--/define:title-->
 
+<!--define:head-->
+  <link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.css" />
+<!--/define:head-->
+
 <!--define:script-->
 
+  <script type="text/javascript" src="/database/02.registros/collection/guide-steps.js"></script>
+  <script type="text/javascript" src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.js"></script>
 	<script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = {{data:JSON.stringify(doc.roles)}};
@@ -26,22 +32,22 @@
 			tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel" style="width: 300px;">
       
         <nav class="nav flex-column px-3 mt-4" style="position:fixed">
-					<a class="nav-link" href="/">
+					<a class="nav-link" href="/" id="a-back">
 						<i class="fa fa-home"></i> Inicio
 					</a>
-					<a class="nav-link" :href="registros.getURLObject()">
+					<a class="nav-link" :href="registros.getURLObject()" id="a-config">
 						<i class="fa fa-cogs"></i> Configuración
 					</a>
 					
-					<a class="nav-link" title="Importar" data-bs-toggle="modal" data-bs-target="#importModal">
+					<a class="nav-link" title="Importar" data-bs-toggle="modal" data-bs-target="#importModal" id="a-import">
 						<i class="fa fa-upload"></i> Importar
 					</a>
 					
-					<a class="nav-link" title="Exportar" v-on:click="registros.export()">
+					<a class="nav-link" title="Exportar" v-on:click="registros.export()" id="a-export">
 						<i class="fa fa-download"></i> Exportar
 					</a>
 					
-					<a class="nav-link" :href="registros.getURLNew()" title="Crear nuevo">
+					<a class="nav-link" :href="registros.getURLNew()" title="Crear nuevo" id="a-new">
 						<i class="fa fa-plus"></i> Nuevo
 					</a>
 					
@@ -66,9 +72,12 @@
       <p class="btn btn-primary float-end mt-4" v-on:click="registros.loadRegistros()">{{registros.obtained}}/{{registros.total}}</p>
 				<br>
 				
-				<h4 class="mt-4">Datos de {{registros.object.label || registros.object.name}}</h4>
+				<h4 class="mt-4" id="h4-title">
+          Datos de {{registros.object.label || registros.object.name}}
+        </h4>
+        
 				<div class="table-responsive">
-					<table class="table table-striped table-bordered">
+					<table class="table table-striped table-bordered"  id="tbl-data">
 						<thead>
 							<tr>
 								<th v-on:dblclick="registros.sortedBy('')">#</th>

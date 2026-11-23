@@ -2,8 +2,14 @@
 
 <!--define:title-->Database<!--/define:title-->
 
+<!--define:head-->
+  <link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.css" />
+<!--/define:head-->
+
 <!--define:script-->
   
+  <script type="text/javascript" src="/database/01.objetos/form/guide-steps.js"></script>
+  <script type="text/javascript" src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.js"></script>
   <script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = {{data:JSON.stringify(doc.roles)}};
@@ -39,18 +45,18 @@
 		<main class="flex-grow-1 px-md-4 mb-4" style="min-width: 0;">
     
       <h4 class="mt-4">Definición de {{objeto.title}}</h4>
-				<textarea class="form-control" rows="17" v-model="objeto.content"></textarea>
-				
-				<button type="button" class="btn btn-primary" v-on:click="objeto.create()" title="Crear" v-show="objeto.isCreateMode()">
-					<i class="fa fa-check"></i>
-				</button>
-				<button type="button" class="btn btn-danger" v-on:click="objeto.delete()" title="Eliminar" v-show="!objeto.isCreateMode()">
-					<i class="fa fa-trash"></i>
-				</button>
-				<button type="button" class="btn btn-success" v-on:click="objeto.update()" title="Actualizar" v-show="!objeto.isCreateMode()">
-					<i class="fa fa-check"></i>
-				</button>
-    
+		
+      <textarea class="form-control" rows="17" v-model="objeto.content" id="tx-content"></textarea>
+      
+      <button type="button" class="btn btn-primary" v-on:click="objeto.create()" title="Crear" v-show="objeto.isCreateMode()">
+        <i class="fa fa-check"></i>
+      </button>
+      <button type="button" class="btn btn-danger" v-on:click="objeto.delete()" title="Eliminar" v-show="!objeto.isCreateMode()">
+        <i class="fa fa-trash"></i>
+      </button>
+      <button type="button" class="btn btn-success" v-on:click="objeto.update()" title="Actualizar" v-show="!objeto.isCreateMode()">
+        <i class="fa fa-check"></i>
+      </button>
     
     </main>
   </div>

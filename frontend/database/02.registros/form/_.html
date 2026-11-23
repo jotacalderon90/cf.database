@@ -2,7 +2,14 @@
 
 <!--define:title-->Database<!--/define:title-->
 
+<!--define:head-->
+  <link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.css" />
+<!--/define:head-->
+
 <!--define:script-->
+
+  <script type="text/javascript" src="/database/02.registros/form/guide-steps.js"></script>
+  <script type="text/javascript" src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.js"></script>
 	<script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = {{data:JSON.stringify(doc.roles)}};
@@ -25,10 +32,10 @@
 			tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel" style="width: 300px;">
       
       <nav class="nav flex-column px-3 mt-4" style="position:fixed">
-					<a class="nav-link" href="/">
+					<a class="nav-link" href="/" id="a-back">
 						<i class="fa fa-home"></i> Inicio
 					</a>
-					<a class="nav-link" :href="registros.getURLCollection()">
+					<a class="nav-link" :href="registros.getURLCollection()" id="a-data">
 						<i class="fa fa-database"></i> Datos
 					</a>
 				</nav>
@@ -37,9 +44,9 @@
     <div class="resizer"></div>
 		<main class="flex-grow-1 px-md-4 mb-4" style="min-width: 0;">
     
-      <h4 class="mt-4">{{registros.title}}</h4>
+      <h4 class="mt-4" id="h4-title">{{registros.title}}</h4>
       
-      <textarea class="form-control" rows="17" v-model="registros.content"></textarea>
+      <textarea class="form-control" rows="17" v-model="registros.content" id="tx-content"></textarea>
       
       <button type="button" class="btn btn-primary" v-on:click="registros.create()" title="Crear" v-show="registros.isCreateMode()">
         <i class="fa fa-check"></i>

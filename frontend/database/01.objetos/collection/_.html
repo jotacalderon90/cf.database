@@ -2,8 +2,14 @@
 
 <!--define:title-->Database<!--/define:title-->
 
+<!--define:head-->
+  <link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.css" />
+<!--/define:head-->
+
 <!--define:script-->
 
+  <script type="text/javascript" src="/database/01.objetos/collection/guide-steps.js"></script>
+  <script type="text/javascript" src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.js"></script>
   <script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = {{data:JSON.stringify(doc.roles)}};
@@ -25,28 +31,31 @@
 			tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel" style="width: 300px;">
       
       <nav class="nav flex-column px-3 mt-4">
-					<a class="nav-link" href="/monitorear">
-						<i class="fa fa-solid fa-house-chimney-medical"></i> Monitorear
-					</a>
-					<a class="nav-link" title="Exportar" v-on:click="objetos.export()">
-						<i class="fa fa-download"></i> Exportar
-					</a>
-					<a class="nav-link" href="/objetos/form">
-						<i class="fa fa-plus"></i> Nuevo objeto 
-					</a>
+          <div id="dv-objects">
 					<a class="nav-link" v-for="row in objetos.collection" :href="objetos.getURLCollection(row)">
 						{{ row.label || row.name}}
 					</a>
-					<button class="btn btn-warning" v-show="!objetos.exist('roles')" v-on:click="objetos.createRole()">Crear Rol</button>
-					<button class="btn btn-warning" v-show="!objetos.exist('user')" v-on:click="objetos.createUser()">Crear Usuario</button>
-					<button class="btn btn-warning" v-show="!objetos.exist('blog')" v-on:click="objetos.createBlog()">Crear Blog</button>
-					<button class="btn btn-warning" v-show="!objetos.exist('ecommerce')" v-on:click="objetos.createEcommerce()">Crear Ecommerce</button>
-					<button class="btn btn-warning" v-show="!objetos.exist('cart')" v-on:click="objetos.createCart()">Crear Carro</button>
-					<button class="btn btn-warning" v-show="!objetos.exist('mailing')" v-on:click="objetos.createMailing()">Crear Correos Generados</button>
-					<button class="btn btn-warning" v-show="!objetos.exist('mailing_seen')" v-on:click="objetos.createMailingSeen()">Crear Correos Vistos</button>
+          </div>
+          <div id="dv-objects-from-server">
+            <button class="btn btn-warning" v-show="!objetos.exist('roles')" v-on:click="objetos.createRole()">Crear Rol</button>
+            <button class="btn btn-warning" v-show="!objetos.exist('user')" v-on:click="objetos.createUser()">Crear Usuario</button>
+            <button class="btn btn-warning" v-show="!objetos.exist('blog')" v-on:click="objetos.createBlog()">Crear Blog</button>
+            <button class="btn btn-warning" v-show="!objetos.exist('ecommerce')" v-on:click="objetos.createEcommerce()">Crear Ecommerce</button>
+            <button class="btn btn-warning" v-show="!objetos.exist('cart')" v-on:click="objetos.createCart()">Crear Carro</button>
+            <button class="btn btn-warning" v-show="!objetos.exist('mailing')" v-on:click="objetos.createMailing()">Crear Correos Generados</button>
+            <button class="btn btn-warning" v-show="!objetos.exist('mailing_seen')" v-on:click="objetos.createMailingSeen()">Crear Correos Vistos</button>
+          </div>
+					<a class="nav-link" href="/objetos/form" id="a-new-object">
+						<i class="fa fa-plus"></i> Nuevo objeto 
+					</a>
+					<a class="nav-link" title="Exportar" v-on:click="objetos.export()" id="a-export">
+						<i class="fa fa-download"></i> Exportar
+					</a>
+					<a class="nav-link" href="/monitorear" id="a-monitor">
+						<i class="fa fa-solid fa-house-chimney-medical"></i> Monitorear
+					</a>
 				</nav>
-      
-      
+        
     </aside>
     </aside>
     <div class="resizer"></div>
