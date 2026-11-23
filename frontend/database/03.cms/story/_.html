@@ -128,7 +128,7 @@
 				
 				<div class="mb-3">
 					<label for="inputDomain" class="form-label">Domain <small>(ejm: 'story'.midominio.cl )</small></label>
-					<input type="text" class="form-control" id="inputDomain" placeholder="Dominio (storyinformatica/storychile)" v-model="registroStory.registro.domain" />
+					<input type="text" class="form-control" id="inputDomain" placeholder="Dominio (storyinformatica/storychile)" v-model="registroStory.registro.domain" v-on:blur="registroStory.preventionMessage()"/>
 				</div>
 				
         <!--------->

@@ -18,7 +18,7 @@ const fileToB64 = function(file) {
 
 const registroEcommerce = function() {
   this.object = object;
-	this.registro = registro;
+	this.registro = structuredClone(registro);
 	this.services = createServices('api/document/' + this.object.name);
   this.services.tag = createService('GET','api/document/' + this.object.name + '/tags');
   this.services.uploadImage = createService('POST','/api/document/' + this.object.name + '/:id/img/base64');
@@ -280,6 +280,12 @@ registroEcommerce.prototype.changeIMG = async function(event) {
     console.error(error);
   }
 
+}
+
+registroEcommerce.prototype.preventionMessage = async function() {
+  if(this.registro.domain !== registro.domain) {
+    await this.parent.modal.notify('Precaución! El dominio configurado anteriormente es "' + registro.domain + '". Si ya tenía una imágen asociada a este registro quedará asociada a la carpeta "' + registro.domain + '". Tome las medidas correspondientes para no perder la imágen.');
+  }
 }
 
 app.modules.registroEcommerce = registroEcommerce;

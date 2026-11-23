@@ -128,7 +128,7 @@
 				
 				<div class="mb-3">
 					<label for="inputDomain" class="form-label">Domain <small>(ejm: 'blog'.midominio.cl )</small></label>
-					<input type="text" class="form-control" id="inputDomain" placeholder="Dominio (blog/ecommerce)" v-model="registroBlog.registro.domain" />
+					<input type="text" class="form-control" id="inputDomain" placeholder="Dominio (blog/ecommerce)" v-model="registroBlog.registro.domain" v-on:blur="registroBlog.preventionMessage()"/>
 				</div>
 				
         <!----------->
