@@ -21,7 +21,7 @@
     ]
   },
   "dependencies": {
-    "cl.jotacalderon.cf.framework": "1.17.0",
+    "cl.jotacalderon.cf.framework": "1.18.0",
     "puppeteer-core": "25.19.0",
     "luxon": "3.7.2"
   },
