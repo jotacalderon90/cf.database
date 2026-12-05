@@ -1,6 +1,7 @@
 # Dependencias
 node_modules/*
 _app_automatizada/node_modules/*
+_app_automatizada/frontend/assets/lib/node_modules/*
 
 # Variables de entorno
 .env.production
