@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -21,4 +19,4 @@ _constants.error.rest.getObjetoNotFound = 'No se encontro objeto asociado al dom
 _constants.error.rest.drop = 'Error al truncar colección';
 _constants.error.rest.monitor = 'Error al monitorear';
 
-module.exports = _constants;
+export default _constants;

@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/04.importexport/controller.js';
 
-const controlador = require('./lib/04.importexport/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/document/{name}/import:

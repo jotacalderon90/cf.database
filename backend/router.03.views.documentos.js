@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/03.views.documentos/controller.js';
 
-const controlador = require('./lib/03.views.documentos/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /objetos/{name}:

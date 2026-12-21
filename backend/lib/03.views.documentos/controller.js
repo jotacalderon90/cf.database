@@ -1,17 +1,16 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import domain from '../domain.js';
+import view from '../view.js';
+import view_to_form from '../view_to_form.js';
 
-const domain = require('../domain');
-const view = require('../view');
-const view_to_form = require('../view_to_form');
+import constants from './constants.js';
+import validator from './validator.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const validator = require('./validator');
-const service = require('./service');
-
-module.exports = {
+export default {
   coleccion: async function (req, res) {
     try {
       const parseResult = validator.coleccion.safeParse(req.params);

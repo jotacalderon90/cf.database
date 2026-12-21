@@ -1,13 +1,12 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import constants from './constants.js';
 
-const constants = require('./constants');
+import domain from '../domain.js';
 
-const domain = require('../domain');
-
-module.exports = {
+export default {
   coleccion: async function (req, res) {
     try {
       res.render('database/01.objetos/collection/_', {

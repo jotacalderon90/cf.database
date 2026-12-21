@@ -1,8 +1,7 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-
-module.exports = function (csvString) {
+export default function (csvString) {
   try {
     // Dividir por líneas y filtrar líneas vacías
     const lines = csvString

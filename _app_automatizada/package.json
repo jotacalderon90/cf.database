@@ -3,6 +3,7 @@
   "description": "sistema para generar informes automaticos de aplicación de database",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "node app",
     "dev": "npx nodemon --legacy-watch app",
@@ -21,7 +22,7 @@
     ]
   },
   "dependencies": {
-    "cl.jotacalderon.cf.framework": "1.24.0",
+    "cl.jotacalderon.cf.framework": "1.26.0",
     "puppeteer-core": "26.3.0",
     "luxon": "3.7.2"
   },

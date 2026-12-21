@@ -1,10 +1,9 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from '../constants.js';
 
-const constants = require('../constants');
-
-module.exports = {
+export default {
   getObjeto: async function (name, host) {
     try {
       logger.info(name);

@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/07.views+api.monitorear/controller.js';
 
-const controlador = require('./lib/07.views+api.monitorear/controller');
-
-module.exports = {
+export default {
 	
 	//@route('/monitorear')
 	//@method(['get'])

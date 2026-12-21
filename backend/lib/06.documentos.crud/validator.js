@@ -1,6 +1,4 @@
-'use strict';
-
-const { z } = require('zod');
+import { z } from 'zod';
 
 const isValidImageDataUrl = (val) => {
   const match = val.match(
@@ -19,7 +17,7 @@ const isValidImageDataUrl = (val) => {
   return true;
 };
 
-module.exports = {
+export default {
   create: z
     .object({
       _name: z.string().trim().toLowerCase(),

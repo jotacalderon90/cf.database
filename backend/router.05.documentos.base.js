@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/05.documentos.base/controller.js';
 
-const controlador = require('./lib/05.documentos.base/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/document/{name}/total:

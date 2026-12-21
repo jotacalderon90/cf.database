@@ -1,9 +1,9 @@
-'use strict';
+import cron from 'node-cron';
 
-const cron = require('node-cron');
-
-const controlador = require('./lib/cron/controller');
+import controlador from './lib/cron/controller.js';
 
 if(process.env.CRON_CHEDULE_MONITOR) {
   cron.schedule(process.env.CRON_CHEDULE_MONITOR, controlador.monitor);
 }
+
+export default {}

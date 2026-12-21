@@ -1,13 +1,13 @@
-'use strict';
+import fs from 'fs';
+import { performance } from 'perf_hooks';
 
-const fs = require('fs');
-const { performance } = require('perf_hooks')
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import mongodb from 'cl.jotacalderon.cf.framework/lib/mongodb.js';
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const mongodb = require('cl.jotacalderon.cf.framework/lib/mongodb');
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+import { DateTime } from 'luxon';
 
-const { DateTime } = require('luxon');
+const logger = log(import.meta.filename);
 
 const ahora = DateTime.now();
 
@@ -49,4 +49,4 @@ setTimeout(async () => {
   
 }, 5 * 1000);
 
-module.exports = {};
+export default {}

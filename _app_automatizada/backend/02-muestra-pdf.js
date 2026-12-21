@@ -1,14 +1,14 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import os from 'os';
+import path from 'path';
+import fs from 'fs';
 
-const os = require('os');
-const path = require('path');
-const fs = require('fs');
+import puppeteer from 'puppeteer-core';
+import { DateTime } from 'luxon';
 
-const puppeteer = require('puppeteer-core');
-const { DateTime } = require('luxon');
+const logger = log(import.meta.filename);
 
 let browserInstance = null;
 
@@ -27,7 +27,8 @@ async function getBrowser() {
   return browserInstance;
 }
 
-module.exports = {
+export default {
+  
   //@route('/pdf')
   //@method(['get'])
   pdf: async function (req, res) {

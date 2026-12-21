@@ -1,14 +1,13 @@
-'use strict';
+import fs from 'fs';
 
-const fs = require('fs');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-
-const view = require('./view');
+import view from './view.js';
 
 const fileCache = new Map();
 
-module.exports = async function (nameObject, host) {
+export default async function (nameObject, host) {
   const id = nameObject + host;
   let existe_formulario = false;
   try {

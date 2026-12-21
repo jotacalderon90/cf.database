@@ -1,14 +1,13 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const request = require('cl.jotacalderon.cf.framework/lib/request');
+import repository from '../_repository/_.js';
+import csvtojson from '../csvtojson.js';
 
-const repository = require('../_repository/_');
-const csvtojson = require('../csvtojson');
+import constants from './constants.js';
 
-const constants = require('./constants');
-
-module.exports = {
+export default {
   import: async function (input) {
     try {
       let json = [];

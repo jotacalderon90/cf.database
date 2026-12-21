@@ -1,12 +1,11 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from '../constants.js';
 
-const constants = require('../constants');
+import repository from '../_repository/_.js';
 
-const repository = require('../_repository/_');
-
-module.exports = {
+export default {
   monitor: async function () {
     try {
       logger.info('Cron start');

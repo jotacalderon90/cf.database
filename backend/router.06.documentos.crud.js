@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/06.documentos.crud/controller.js';
 
-const controlador = require('./lib/06.documentos.crud/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/document/{_name}:
