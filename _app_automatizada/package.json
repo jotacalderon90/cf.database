@@ -22,7 +22,7 @@
     ]
   },
   "dependencies": {
-    "cl.jotacalderon.cf.framework": "1.30.0",
+    "cl.jotacalderon.cf.framework": "1.31.0",
     "puppeteer-core": "26.3.0",
     "luxon": "3.7.2"
   },
@@ -34,7 +34,7 @@
     "husky": "9.1.7",
     "jest": "30.5.2",
     "lint-staged": "17.7.1",
-    "nodemon": "3.1.14",
+    "nodemon": "3.1.15",
     "prettier": "3.10.3"
   }
 }
