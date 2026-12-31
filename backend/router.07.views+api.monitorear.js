@@ -17,6 +17,8 @@ export default {
    *           text/html:
    *             schema:
    *               type: string
+   *       401:
+   *         description: No autenticado
    */
   //@route('/monitorear')
   //@method(['get'])
@@ -31,6 +33,7 @@ export default {
    *       - ApiAdministracion
    *     summary: servicio para listar datos a monitorear
    *     description: servicio para listar datos a monitorear
+   *     x-roles: ['root']
    *     responses:
    *       200:
    *         description: OK
@@ -38,6 +41,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/monitor')
   //@method(['get'])

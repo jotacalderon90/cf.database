@@ -24,6 +24,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/total')
   //@method(['get'])
@@ -53,6 +55,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/collection')
   //@method(['get'])
@@ -82,6 +86,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/tags')
   //@method(['get'])

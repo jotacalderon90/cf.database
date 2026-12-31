@@ -17,6 +17,14 @@ export default {
    *         description: Nombre del objeto
    *         schema:
    *           type: string
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             description: Campos dinámicos del documento a crear (validador con passthrough)
+   *             additionalProperties: true
    *     responses:
    *       200:
    *         description: OK
@@ -24,6 +32,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:_name')
   //@method(['post'])
@@ -59,6 +69,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/:id')
   //@method(['get'])
@@ -87,6 +99,14 @@ export default {
    *         description: id del documento
    *         schema:
    *           type: string
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             description: Campos dinámicos del documento a actualizar (validador con passthrough)
+   *             additionalProperties: true
    *     responses:
    *       200:
    *         description: OK
@@ -94,6 +114,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:_name/:id')
   //@method(['put'])
@@ -129,6 +151,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/:id')
   //@method(['delete'])
@@ -138,7 +162,7 @@ export default {
   /**
    * @swagger
    * /api/document/{name}/{id}/img/base64:
-   *   delete:
+   *   post:
    *     tags:
    *       - ApiCrud
    *     summary: api para subir archivo en base64
@@ -157,6 +181,18 @@ export default {
    *         description: id del documento
    *         schema:
    *           type: string
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             required:
+   *               - base64
+   *             properties:
+   *               base64:
+   *                 type: string
+   *                 description: Imagen en formato Data URL base64 (png, jpeg, gif, webp o svg+xml)
    *     responses:
    *       200:
    *         description: OK
@@ -164,6 +200,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/:id/img/base64')
   //@method(['post'])

@@ -17,6 +17,30 @@ export default {
    *         description: Nombre del objeto a importar
    *         schema:
    *           type: string
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             required:
+   *               - tipo
+   *               - data
+   *               - headers
+   *               - dropCollection
+   *             properties:
+   *               tipo:
+   *                 type: string
+   *                 enum: ['url', 'data']
+   *               data:
+   *                 type: string
+   *                 description: URL origen o JSON serializado según el valor de tipo
+   *               headers:
+   *                 type: string
+   *                 description: Cabeceras HTTP serializadas (para importación desde URL)
+   *               dropCollection:
+   *                 type: boolean
+   *                 description: Indica si se elimina la colección antes de importar
    *     responses:
    *       200:
    *         description: OK
@@ -24,6 +48,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/import')
   //@method(['post'])
@@ -53,6 +79,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/document/:name/export')
   //@method(['get'])
