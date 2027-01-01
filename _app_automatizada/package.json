@@ -22,13 +22,13 @@
     ]
   },
   "dependencies": {
-    "cl.jotacalderon.cf.framework": "1.32.0",
+    "cl.jotacalderon.cf.framework": "2.0.1",
     "puppeteer-core": "26.3.0",
     "luxon": "3.7.2"
   },
   "devDependencies": {
     "eslint": "10.17.0",
-    "eslint-config-prettier": "10.2.0",
+    "eslint-config-prettier": "10.3.0",
     "eslint-plugin-prettier": "5.5.7",
     "globals": "17.15.1",
     "husky": "9.1.7",
