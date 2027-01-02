@@ -24,7 +24,7 @@ const registroStory = function() {
   this.services.uploadImage = createService('POST','/api/document/' + this.object.name + '/:id/img/base64');
 }
 
-registroStory.prototype.start = function(parent) {
+registroStory.prototype.start = async function(parent) {
   this.parent = parent;
   
   if (!this.registro.id) {
@@ -38,6 +38,7 @@ registroStory.prototype.start = function(parent) {
 
   this.action = (this.registro.id) ? 'edit' : 'new';
 
+  /*
   $('#input_content').summernote({
     height: 300, // Altura del editor
     minHeight: null, // Altura mínima
@@ -68,7 +69,7 @@ registroStory.prototype.start = function(parent) {
   });
 
   $('#input_content').summernote('code', (this.isCreateMode()) ? '' : this.registro.content);
-  
+  */
   if (!this.isCreateMode()) {
     this.refreshIMG();
     //$('form').attr('action', '/api/cms/' + this.name + '/' + ((this.registro) ? this.registro.id : '') + '/image?domain=' + this.domain);
@@ -116,13 +117,24 @@ registroStory.prototype.refreshIMG = function() {
   document.getElementById('dataImage').setAttribute('src', this.getImg());
 }
 
-registroStory.prototype.addTag = function(event) {
-  if (event.which === 13) {
-    if (this.registro.tag.indexOf(this.registro.tagbk) == -1) {
-      this.registro.tag.push(this.registro.tagbk);
-      this.registro.tagbk = "";
-    }
+registroStory.prototype.addTag = function() {
+  const tag = (this.registro.tagbk || '').trim();
+  
+  // Evitar etiquetas vacías
+  if (!tag) return;
+  
+  // Evitar duplicados sin distinguir mayúsculas/minúsculas
+  const existe = this.registro.tag.some(
+    row => row.toLowerCase() === tag.toLowerCase()
+  );
+  
+  if (!existe) {
+    this.registro.tag.push(tag);
   }
+  
+  // Limpiar input
+  this.registro.tagbk = '';
+
 }
 
 registroStory.prototype.removeTag = function(i) {
@@ -163,7 +175,7 @@ registroStory.prototype.formatToServer = function(doc) {
   delete doc.datetitle;
   delete doc.tagbk;
   delete doc.relation;
-  doc.content = $('#input_content').summernote('code'); //CKEDITOR.instances["input_content"].getData();
+  //doc.content = $('#input_content').summernote('code'); //CKEDITOR.instances["input_content"].getData();
   return doc;
 }
 

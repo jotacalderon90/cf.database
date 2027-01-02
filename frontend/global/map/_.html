@@ -1,0 +1,61 @@
+
+  <link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/leaflet-draw/dist/leaflet.draw.css">
+  <script src="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/leaflet/dist/leaflet.js"></script>
+  <script src="{{data:doc.__hostArchivosPublicos}}/assets/lib/node_modules/leaflet-draw/dist/leaflet.draw.js"></script>
+
+
+	<link rel="stylesheet" href="/global/map/_.css" media="all"/>
+
+	<div class="modal fade" id="promise_modal_map">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<span class="modal-title">
+						{{map.data.title}}
+					</span>
+					<!--
+					<button type="button" class="btn-head right" v-on:click="map.close()">
+						<i class="fa fa-close"></i>
+					</button>-->
+				</div>
+				<div class="modal-body text-justify">
+					<div id="default_map_div_popup">
+            <div class="text-center">
+              <img :src="map.popup.img"/>
+              <h3>{{map.popup.title}}</h3>
+						</div>
+						<br>
+						<p v-show="map.popup.date">{{map.popup.date}}</p>
+						<p v-show="map.popup.resume">{{map.popup.resume}}</p>
+						<a v-for="row in map.popup.tag" 
+							:href="'/categoria/' + row + '?c=1'" 
+							class="btn btn-success btn-sm" 
+							style="margin:5px;">
+							{{row}}
+						</a>
+					</div>
+					<div id="default_map_div"></div>
+				</div>
+				<div class="modal-footer text-center">
+					<button class="btn btn-lg btn-success pull-left" v-show="map.index > 0" v-on:click="map.prev()">
+						<i class="fa fa-chevron-left"></i>
+					</button>
+					<!--<a class="btn btn-lg btn-info" style="margin:auto" href="/categoria/{{map.getRowUri()}}?c=1">
+						<i class="fa fa-eye"></i>
+					</a>-->
+					<button class="btn btn-lg btn-success pull-right" v-show="map.index < map.full.cant - 1" v-on:click="map.next()">
+						<i class="fa fa-chevron-right"></i>
+					</button>
+					<button class="btn btn-lg btn-success pull-right" v-show="map.index >= map.full.cant - 1" v-on:click="map.last()">
+						<i class="fa fa-chevron-right"></i>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--<audio id="audio_map_click" src="/audio/click.mp3" style="display:none"></audio>-->
+	
+	<script src="/global/map/_.js"></script>
+	

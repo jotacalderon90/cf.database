@@ -92,32 +92,85 @@
 					<input type="text" class="form-control" id="inputYoutube" placeholder="Youtube" v-model="registroBlog.registro.youtube" />
 				</div>
 				-->
-				<div class="mb-3">
-					<label for="input_tag" class="form-label">Tags</label>
-					<input 
-						type="text" 
-						class="form-control" 
-						id="input_tag" 
-						placeholder="Agregar tag" 
-						v-model="registroBlog.registro.tagbk" 
-						v-on:keypress="registroBlog.addTag($event)"/>
-					<p>
-						<span v-for="(row,index) in registroBlog.registro.tag" :key="index">
-							<span class="badge text-bg-primary">
-								{{row}}
-								<i class="fa fa-close text-danger" v-on:click="registroBlog.removeTag(index)"></i>
-							</span>
-							&nbsp;
-						</span>
-					</p>
-				</div>
 				
-				<div class="mb-3">
-					<label for="inputTagPrincipal" class="form-label">Tag Principal</label>
-					<select class="form-control" v-model="registroBlog.registro.tag_main" >
-							<option v-for="row in registroBlog.registro.tag">{{row}}</option>
-					</select>
-				</div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">
+            Etiquetas del artículo <small>Puedes agregar varias etiquetas.</small>
+          </label>
+          
+          <div class="input-group mb-2">
+            <input
+              type="text"
+              class="form-control"
+              id="input_tag"
+              placeholder="Escribe una etiqueta y presiona Enter..."
+              v-model.trim="registroBlog.registro.tagbk"
+              v-on:keydown.enter.prevent="registroBlog.addTag()"
+            />
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              v-on:click="registroBlog.addTag()"
+              >
+              <i class="fa fa-plus"></i>
+                Agregar
+            </button>
+          </div>
+          
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <span
+              v-for="(row,index) in registroBlog.registro.tag"
+              :key="row"
+              class="badge rounded-pill d-inline-flex align-items-center gap-2 px-3 py-2"
+              :class="registroBlog.registro.tag_main === row
+              ? 'text-bg-primary'
+              : 'text-bg-light border text-dark'"
+              >
+              <i
+                v-if="registroBlog.registro.tag_main === row"
+                class="fa fa-star"
+                title="Tag principal"
+              ></i>
+              {{ row }}
+              <button
+                type="button"
+                class="btn btn-link p-0 text-reset text-decoration-none"
+                style="line-height:1"
+                v-on:click="registroBlog.removeTag(index)"
+                :aria-label="'Eliminar etiqueta ' + row"
+                title="Eliminar etiqueta"
+                >
+                  <i class="fa fa-times"></i>
+              </button>
+            </span>
+            <span
+              v-if="!registroBlog.registro.tag.length"
+              class="text-muted small py-2"
+              >
+              Aún no has agregado etiquetas.
+            </span>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fw-semibold">
+            <i class="fa fa-star text-primary"></i>
+            Etiqueta principal
+          </label>
+          <select
+            class="form-select"
+            v-model="registroBlog.registro.tag_main"
+            >
+            <option value="">Seleccionar etiqueta principal</option>
+            <option
+              v-for="row in registroBlog.registro.tag"
+              :key="row"
+              :value="row"
+              >
+              {{ row }}
+            </option>
+          </select>
+        </div>
 				
 				<div class="mb-3">
 					<label class="form-check-label" for="inputHabilitado">

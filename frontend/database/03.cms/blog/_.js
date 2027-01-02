@@ -116,13 +116,24 @@ registroBlog.prototype.refreshIMG = function() {
   document.getElementById('dataImage').setAttribute('src', this.getImg());
 }
 
-registroBlog.prototype.addTag = function(event) {
-  if (event.which === 13) {
-    if (this.registro.tag.indexOf(this.registro.tagbk) == -1) {
-      this.registro.tag.push(this.registro.tagbk);
-      this.registro.tagbk = "";
-    }
+registroBlog.prototype.addTag = function() {
+  const tag = (this.registro.tagbk || '').trim();
+  
+  // Evitar etiquetas vacías
+  if (!tag) return;
+  
+  // Evitar duplicados sin distinguir mayúsculas/minúsculas
+  const existe = this.registro.tag.some(
+    row => row.toLowerCase() === tag.toLowerCase()
+  );
+  
+  if (!existe) {
+    this.registro.tag.push(tag);
   }
+  
+  // Limpiar input
+  this.registro.tagbk = '';
+
 }
 
 registroBlog.prototype.removeTag = function(i) {
